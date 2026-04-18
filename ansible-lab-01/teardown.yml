@@ -1,0 +1,28 @@
+---
+- name: Decommission Apache Web Server
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: 1. Stop and disable the Apache service
+      ansible.builtin.systemd:
+        name: httpd
+        state: stopped
+        enabled: no
+
+    - name: 2. Uninstall the Apache package
+      ansible.builtin.dnf:
+        name: httpd
+        state: absent
+
+    - name: 3. Delete the custom index.html file
+      ansible.builtin.file:
+        path: /var/www/html/index.html
+        state: absent
+
+    - name: 4. Close Port 80 in the firewall
+      ansible.posix.firewalld:
+        service: http
+        permanent: yes
+        state: disabled
+        immediate: yes

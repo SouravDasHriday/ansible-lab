@@ -1,0 +1,8 @@
+---
+- name: Deploy Datacenter Infrastructure
+  hosts: webservers
+  become: yes
+
+
+  roles:
+    - apache_web

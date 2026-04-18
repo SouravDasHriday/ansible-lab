@@ -1,0 +1,24 @@
+---
+- name: 1. Install the Apache package
+  ansible.builtin.dnf:
+    name: httpd
+    state: present
+
+- name: 2. Start and enable the Apache service
+  ansible.builtin.systemd:
+    name: httpd
+    state: started
+    enabled: yes
+
+- name: 3. Copy the custom index.html file to the server
+  ansible.builtin.copy:
+    src: index.html
+    dest: /var/www/html/index.html
+    mode: '0644'
+
+- name: 4. Open Port 80 in the firewall
+  ansible.posix.firewalld:
+    service: http
+    permanent: yes
+    state: enabled
+    immediate: yes
